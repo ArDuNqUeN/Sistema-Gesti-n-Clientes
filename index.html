@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta author="Aidan Díaz Pérez">
+<meta description="Sistema de Gestión de Clientes con formulario y tabla de datos">
+
 <title>Sistema de Gestión de Clientes</title>
 <link rel="stylesheet" href="css/estilos.css">
 </head>
@@ -13,9 +16,7 @@
 <!-- Botón para alternar entre formulario y tabla de datos -->
 <button id="toggleView">Ver Tabla de Datos</button>
 
-<!-- =====================
-     FORMULARIO DE CLIENTES
-     ===================== -->
+<!-- FORMULARIO DE CLIENTES -->
 <form id="contactoForm">
     <p>Los campos marcados con * son obligatorios.</p>
 
@@ -79,9 +80,7 @@
     </div>
 </form>
 
-<!-- =====================
-     TABLA DE DATOS
-     ===================== -->
+<!-- TABLA DE DATOS -->
 <table id="datosTabla" style="display:none;">
     <thead>
         <tr>
@@ -94,13 +93,11 @@
     <tbody></tbody>
 </table>
 
-<!-- =====================
-     SCRIPT DE JAVASCRIPT
-     ===================== -->
+
+     <!-- SCRIPT DE JAVASCRIPT -->
 <script>
-// ============================
+
 // CLASE PARA DEFINIR UN CLIENTE
-// ============================
 class Persona {
     constructor(nombre, apellido, dni, email) {
         this.nombre = nombre;     // Propiedad nombre
@@ -109,76 +106,67 @@ class Persona {
         this.email = email;       // Propiedad email
     }
 
-    // Método para mostrar resumen del cliente
     resumen() {
         return `${this.nombre} ${this.apellido} (${this.dni}) - ${this.email}`;
     }
 }
 
-// ============================
 // ARRAY PARA GUARDAR LOS CLIENTES
-// ============================
 const listaPersonas = [];
 
-// ============================
+
 // ELEMENTOS DEL DOM
-// ============================
-const form = document.getElementById("contactoForm");           // Formulario
-const tbody = document.querySelector("#datosTabla tbody");       // Cuerpo de la tabla
-const toggleBtn = document.getElementById("toggleView");        // Botón toggle
-const tabla = document.getElementById("datosTabla");            // Tabla
-const resetBtn = form.querySelector('input[type="reset"]');     // Botón limpiar
+const form = document.getElementById("contactoForm");           
+const tbody = document.querySelector("#datosTabla tbody");      
+const toggleBtn = document.getElementById("toggleView");       
+const tabla = document.getElementById("datosTabla");           
+const resetBtn = form.querySelector('input[type="reset"]');     
 
-// ============================
+
 // FUNCIONES
-// ============================
 
-// Función para mostrar la tabla con los clientes añadidos
 function mostrarTabla() {
-    tbody.innerHTML = ""; // Limpiar tabla
+    tbody.innerHTML = ""; 
     listaPersonas.forEach(p => {
-        const fila = document.createElement("tr"); // Crear fila
+        const fila = document.createElement("tr"); 
         fila.innerHTML = `
             <td>${p.nombre}</td>
             <td>${p.apellido}</td>
             <td>${p.dni}</td>
             <td>${p.email}</td>
         `;
-        tbody.appendChild(fila); // Añadir fila al tbody
+        tbody.appendChild(fila); 
     });
 }
 
-// ============================
-// EVENT LISTENERS
-// ============================
 
-// Alternar visibilidad entre formulario y tabla
+// EVENT LISTENERS
+
 toggleBtn.addEventListener("click", () => {
-    const formVisible = form.style.display !== "none"; // Verificar estado actual
+    const formVisible = form.style.display !== "none"; 
     form.style.display = formVisible ? "none" : "block";
     tabla.style.display = formVisible ? "table" : "none";
     toggleBtn.textContent = formVisible ? "Volver al Formulario" : "Ver Tabla de Datos";
 });
 
-// Manejar envío del formulario
-form.addEventListener("submit", (e) => {
-    e.preventDefault(); // Evitar recarga de página
 
-    // Obtener valores de los inputs
+form.addEventListener("submit", (e) => {
+    e.preventDefault(); 
+
+
     const nombre = document.getElementById("nombre").value;
     const apellido = document.getElementById("apellido").value;
     const dni = document.getElementById("dni").value;
     const email = document.getElementById("email").value;
 
-    // Crear nueva instancia de Persona
     const persona = new Persona(nombre, apellido, dni, email);
-    listaPersonas.push(persona); // Añadir a array
+    listaPersonas.push(persona); 
 
-    mostrarTabla(); // Actualizar tabla
-    form.reset();   // Limpiar formulario
+    mostrarTabla(); 
+    form.reset();   
 });
 
-// Evento para limpiar formulario
+//  Limpiar formulario
 resetBtn.addEventListener("click", () => {
     console.log("Formulario limpiado");
 });
